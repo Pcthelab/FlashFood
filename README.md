@@ -236,6 +236,4 @@ mvn -f backend/pom.xml test
 
 Para integrar uma operação real, o próximo passo é definir um contrato canônico de pedido e selecionar uma fonte de entrada suportada por cada parceiro (API oficial, webhook, integração homologada ou conector do PDV). A integração deve tratar autenticação e segredos no backend, idempotência, reenvio seguro, cancelamentos, indisponibilidade e reconciliação, além de persistir cada transição com data e responsável. Não se deve automatizar scraping ou depender de credenciais pessoais de operadores.
 
-## Licença
 
-Nenhuma licença de distribuição foi identificada neste repositório. Defina e inclua uma licença antes de publicar ou permitir reutilização externa do código.
