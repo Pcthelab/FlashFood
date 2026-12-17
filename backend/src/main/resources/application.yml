@@ -1,0 +1,65 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: flashfood-backend
+  threads:
+    virtual:
+      enabled: true
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/flashfood_db}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      connection-timeout: 30000
+      maximum-pool-size: 10
+      minimum-idle: 2
+
+  flyway:
+    baseline-on-migrate: true
+    baseline-version: 1
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+# Security & JWT Configuration
+security:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: 86400000 # 24 hours
+
+flashfood:
+  auth:
+    self-registration-enabled: ${FLASHFOOD_SELF_REGISTRATION_ENABLED:true}
+  simulation:
+    enabled: ${FLASHFOOD_SIMULATION_ENABLED:true}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:8081}
+
+# Rate Limiting Configuration (Requests per minute per IP / User)
+rate-limit:
+  auth-requests-per-minute: 20
+  api-requests-per-minute: ${API_RATE_LIMIT_PER_MINUTE:300}
+
+logging:
+  level:
+    com.flashfood: INFO
+    org.springframework.security: WARN
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never

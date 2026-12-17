@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: flashfood-backend-test
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: false
+
+security:
+  jwt:
+    secret: Zmxhc2hmb29kLXRlc3Qtb25seS1qd3Qtc2lnbmluZy1rZXktbmV2ZXItdXNlLWluLXByb2R1Y3Rpb24=
+    expiration-ms: 3600000
+
+flashfood:
+  auth:
+    self-registration-enabled: true
+  simulation:
+    enabled: true
+  cors:
+    allowed-origins: http://localhost:5173
+
+logging:
+  level:
+    com.flashfood: WARN
