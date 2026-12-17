@@ -156,7 +156,7 @@ export const AuthScreen: FC<AuthScreenProps> = ({
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} autoComplete="on" className="space-y-4">
               {isRegister && (
                 <div>
                   <label
@@ -168,6 +168,7 @@ export const AuthScreen: FC<AuthScreenProps> = ({
                   <input
                     id="auth-fullname"
                     type="text"
+                    autoComplete="name"
                     required
                     minLength={2}
                     placeholder="Seu nome"
@@ -188,6 +189,7 @@ export const AuthScreen: FC<AuthScreenProps> = ({
                 <input
                   id="auth-email"
                   type="email"
+                  autoComplete="email"
                   required
                   placeholder="operador@flashfood.com"
                   value={email}
@@ -206,6 +208,7 @@ export const AuthScreen: FC<AuthScreenProps> = ({
                 <input
                   id="auth-password"
                   type="password"
+                  autoComplete={isRegister ? 'new-password' : 'current-password'}
                   required
                   minLength={6}
                   placeholder="Mínimo 6 caracteres"
