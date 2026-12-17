@@ -8,16 +8,16 @@
 
 As capturas abaixo mostram a interface incluída neste projeto. Os dados e pedidos exibidos são demonstrativos.
 
-### Cozinha
+### Acesso
 
-![Tela de cozinha com fila de entrada, pedidos em preparo e prontos para retirada](docs/screenshots/02-kds-cozinha.png)
+![Tela de acesso do FlashFood OS](docs/screenshots/01-login.png)
 
 <details>
 <summary>Ver as demais telas</summary>
 
-#### Acesso
+#### Cozinha
 
-![Tela de acesso do FlashFood OS](docs/screenshots/01-login.png)
+![Tela de cozinha com fila de entrada, pedidos em preparo e prontos para retirada](docs/screenshots/02-kds-cozinha.png)
 
 #### Salão e mesas
 
