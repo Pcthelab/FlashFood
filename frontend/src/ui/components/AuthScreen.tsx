@@ -193,6 +193,8 @@ export const AuthScreen: FC<AuthScreenProps> = ({
                   id="auth-email"
                   type="email"
                   autoComplete="email"
+                  autoCapitalize="none"
+                  spellCheck={false}
                   required
                   placeholder="operador@flashfood.com"
                   value={email}
